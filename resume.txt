@@ -1,0 +1,47 @@
+Alex Morgan
+Senior Full Stack Engineer & AI Specialist
+San Francisco, CA | alex.morgan@example.com | (555) 234-5678 | github.com/alexmorgan | linkedin.com/in/alexmorgan-dev
+
+PROFESSIONAL SUMMARY
+Innovative and results-driven Senior Full Stack Engineer with over 6 years of experience in designing, building, and deploying scalable web applications and AI-integrated cloud systems. Proficient in React, Node.js, Python, FastAPI, and Cloud Architecture. Passionate about leveraging cutting-edge LLMs and automation to build user-centric applications.
+
+SKILLS
+- Programming Languages: Python, JavaScript, TypeScript, HTML5, CSS3, SQL
+- Frameworks & Libraries: React, Next.js, Node.js, Express, FastAPI, Tailwind CSS, PyTorch
+- Databases & Cloud: PostgreSQL, MongoDB, Redis, AWS (S3, Lambda, EC2), Docker, Kubernetes
+- AI & ML: Gemini API, OpenAI API, LangChain, Vector Databases (Pinecone, ChromaDB)
+- Developer Tools: Git, GitHub Actions, CI/CD pipelines, Jest, Cypress, Linux
+
+EXPERIENCE
+Senior Software Engineer | TechPulse Solutions | San Francisco, CA
+Jan 2023 - Present
+- Architected and deployed an enterprise AI automation pipeline using Python and Gemini API, reducing client manual processing time by 45%.
+- Led a team of 5 engineers in migrating a legacy monolith to a microservices architecture based on FastAPI and React, boosting web app performance by 60%.
+- Integrated real-time analytics dashboard servicing over 100,000 monthly active users.
+
+Full Stack Developer | CloudEdge Innovations | San Jose, CA
+Jun 2020 - Dec 2022
+- Developed responsive web applications using React, Redux, and Node.js, serving 50k+ daily active users.
+- Designed RESTful and GraphQL APIs with Python and Flask, improving data query efficiency by 35%.
+- Implemented automated CI/CD pipelines with GitHub Actions, reducing deployment errors by 80%.
+
+Software Engineering Intern | NextGen Software | Palo Alto, CA
+Summer 2019
+- Built interactive frontend UI components using React and Sass for a SaaS analytics tool.
+- Wrote automated unit tests in Jest achieving 90%+ code coverage across core user modules.
+
+EDUCATION
+Bachelor of Science in Computer Science
+University of California, Berkeley (2016 - 2020)
+- GPA: 3.85 / 4.0 | Dean's Honor List (All Semesters)
+- Coursework: Data Structures, Algorithms, Artificial Intelligence, Database Management, Web Development
+
+PROJECTS
+- AI Portfolio & Resume Generator: An intelligent web platform converting raw resume text into interactive HTML portfolios using Gemini API and FastAPI.
+- CodePulse: A developer analytics platform providing insights on code quality, commit trends, and PR throughput.
+- SmartDoc PDF Studio: A multi-functional document processing suite for PDF merging, encryption, conversion, and OCR extraction.
+
+ACHIEVEMENTS & CERTIFICATIONS
+- AWS Certified Solutions Architect - Associate (2023)
+- Winner - UC Berkeley Hackathon 2020 (Best AI Application)
+- Author of 3 open-source Python packages with over 15,000 total downloads on PyPI.

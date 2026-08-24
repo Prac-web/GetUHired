@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GetUHired | AI Portfolio Generator</title>
+  <meta name="description" content="GetUHired — Convert your resume into a stunning HTML portfolio using Python and Gemini AI. Paste or upload your resume and get hired faster.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- ── Navigation Bar ── -->
+  <header class="app-navbar">
+    <a href="#" class="brand">
+      <div class="brand-icon"><i class="fas fa-bolt"></i></div>
+      <div class="brand-text">
+        <h2>GetUHired</h2>
+        <span>AI Portfolio Generator</span>
+      </div>
+    </a>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="builder-tab" id="tab-btn-builder" role="tab" aria-selected="true">
+        <i class="fas fa-magic"></i> AI Builder
+      </button>
+      <button class="tab-btn" data-tab="showcase-tab" id="tab-btn-showcase" role="tab" aria-selected="false">
+        <i class="fas fa-palette"></i> Templates
+      </button>
+    </nav>
+
+    <!-- Light / Dark Mode Pill Toggle -->
+    <label class="theme-switcher" id="theme-toggle-btn" title="Toggle light/dark mode" aria-label="Toggle light/dark mode">
+      <input type="checkbox" id="theme-checkbox" aria-hidden="true">
+      <span class="switcher-label" data-label="Light">Light</span>
+      <span class="switcher-track">
+        <!-- Stars shown in dark mode -->
+        <span class="star star-1">✦</span>
+        <span class="star star-2">✦</span>
+        <span class="dot dot-1"></span>
+        <span class="dot dot-2"></span>
+        <span class="dot dot-3"></span>
+        <!-- Knob -->
+        <span class="switcher-knob">
+          <i class="fas fa-sun knob-sun" id="theme-icon"></i>
+          <i class="fas fa-moon knob-moon"></i>
+        </span>
+        <!-- Clouds/dots shown in light mode -->
+        <span class="cloud dot-a"></span>
+        <span class="cloud dot-b"></span>
+      </span>
+      <span class="switcher-label" data-label="Dark">Dark</span>
+    </label>
+  </header>
+
+  <!-- ── Main Content ── -->
+  <main class="main-content">
+
+    <!-- TAB 1: AI PORTFOLIO BUILDER -->
+    <div id="builder-tab" class="tab-panel active" role="tabpanel">
+
+      <div class="hero-banner">
+        <h1>Transform Your Resume into a Live Portfolio</h1>
+        <p>Powered by Python &amp; Gemini AI — paste or upload your resume, choose a template, and get a stunning HTML portfolio in seconds.</p>
+        <div class="hero-badges">
+          <span class="badge"><i class="fas fa-robot"></i> Gemini API</span>
+          <span class="badge"><i class="fas fa-code"></i> Python + FastAPI</span>
+          <span class="badge"><i class="fas fa-file-code"></i> HTML + CSS</span>
+          <span class="badge"><i class="fas fa-shield-alt"></i> No Hallucination</span>
+        </div>
+      </div>
+
+      <div class="builder-layout">
+
+        <!-- ── Input Panel ── -->
+        <div class="panel-card" id="input-panel">
+          <div class="panel-header">
+            <div class="panel-title"><i class="fas fa-file-alt"></i> Resume Input</div>
+            <button class="btn btn-ghost btn-sm" id="btn-load-sample">
+              <i class="fas fa-lightbulb"></i> Load Sample
+            </button>
+          </div>
+
+          <!-- Drag-and-drop upload zone -->
+          <div class="drop-zone" id="resume-drop-zone" tabindex="0" role="button" aria-label="Upload resume file">
+            <i class="fas fa-cloud-upload-alt drop-icon"></i>
+            <p><strong>Drag &amp; Drop</strong> your resume file here</p>
+            <span class="drop-sub">Supports TXT &amp; DOCX &nbsp;·&nbsp; or click to browse</span>
+            <input type="file" id="resume-file-input" accept=".txt,.docx" style="display:none;">
+          </div>
+
+          <div class="divider-label">or paste text below</div>
+
+          <textarea
+            id="resume-text-input"
+            class="textarea-input"
+            placeholder="Paste your resume text here...&#10;&#10;Include: name, headline, contact info, skills, work experience, projects, education, and achievements."
+            spellcheck="false"
+          ></textarea>
+
+          <div class="action-row">
+            <button id="btn-generate-ai" class="btn btn-primary">
+              <i class="fas fa-bolt"></i> Generate Portfolio
+            </button>
+            <button id="btn-clear-text" class="btn btn-ghost">Clear</button>
+          </div>
+
+          <div id="builder-status" class="status-msg" aria-live="polite"></div>
+        </div>
+
+        <!-- ── Preview Panel ── -->
+        <div class="panel-card" id="preview-panel">
+          <div class="panel-header">
+            <div class="panel-title"><i class="fas fa-eye"></i> Live Preview</div>
+            <div class="preview-controls">
+              <select id="template-select" class="select-control" aria-label="Choose template">
+                <option value="modern">Modern Tech</option>
+                <option value="executive">Executive Minimal</option>
+                <option value="creative">Creative Glass</option>
+                <option value="academic">Academic CV</option>
+              </select>
+              <button id="btn-fullscreen" class="btn btn-ghost btn-sm" title="Toggle Full Screen Preview" disabled>
+                <i class="fas fa-expand"></i> Full Screen
+              </button>
+              <button id="btn-download-html" class="btn btn-ghost btn-sm" disabled>
+                <i class="fas fa-download"></i> Download HTML
+              </button>
+            </div>
+          </div>
+
+          <div class="preview-placeholder" id="preview-placeholder">
+            <i class="fas fa-file-code preview-ph-icon"></i>
+            <p>Your portfolio preview will appear here after generation.</p>
+          </div>
+          <iframe id="portfolio-preview-frame" class="preview-frame" title="Portfolio Preview" allowfullscreen="true" style="display:none;"></iframe>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- TAB 2: TEMPLATE SHOWCASE -->
+    <div id="showcase-tab" class="tab-panel" role="tabpanel">
+      <div class="section-header">
+        <h1>Portfolio Template Showcase</h1>
+        <p>Choose from 4 beautifully designed CSS themes for your generated portfolio.</p>
+      </div>
+
+      <div class="showcase-grid">
+
+        <div class="showcase-card" data-theme="modern">
+          <div class="showcase-preview sc-modern">
+            <div class="sc-avatar">M</div>
+            <div class="sc-name">Modern Tech</div>
+            <div class="sc-tagline">Dark · Cyan/Amber · Cards</div>
+          </div>
+          <div class="showcase-info">
+            <h3>Modern Tech</h3>
+            <p>Sleek dark-mode theme with cyan & amber accents, glowing avatar, and hover-animated grid cards. Ideal for developers and engineers.</p>
+            <button class="btn btn-primary showcase-use-btn" data-theme="modern">
+              <i class="fas fa-check"></i> Use This Template
+            </button>
+          </div>
+        </div>
+
+        <div class="showcase-card" data-theme="executive">
+          <div class="showcase-preview sc-executive">
+            <div class="sc-avatar sc-av-exec">E</div>
+            <div class="sc-name sc-name-exec">Executive Minimal</div>
+            <div class="sc-tagline sc-tag-exec">Light · Gold · Classic</div>
+          </div>
+          <div class="showcase-info">
+            <h3>Executive Minimal</h3>
+            <p>Clean parchment &amp; gold palette with Playfair Display serif typography. Designed for senior leaders, managers, and executives.</p>
+            <button class="btn btn-outline showcase-use-btn" data-theme="executive">
+              <i class="fas fa-check"></i> Use This Template
+            </button>
+          </div>
+        </div>
+
+        <div class="showcase-card" data-theme="creative">
+          <div class="showcase-preview sc-creative">
+            <div class="sc-avatar sc-av-creative">C</div>
+            <div class="sc-name">Creative Glass</div>
+            <div class="sc-tagline">Gradient · Glassmorphic · Bold</div>
+          </div>
+          <div class="showcase-info">
+            <h3>Creative Glass</h3>
+            <p>Vivid gradient background with glassmorphic cards and rainbow-text headings. Perfect for designers and creatives.</p>
+            <button class="btn btn-outline showcase-use-btn" data-theme="creative">
+              <i class="fas fa-check"></i> Use This Template
+            </button>
+          </div>
+        </div>
+
+        <div class="showcase-card" data-theme="academic">
+          <div class="showcase-preview sc-academic">
+            <div class="sc-avatar sc-av-academic">A</div>
+            <div class="sc-name sc-name-academic">Academic CV</div>
+            <div class="sc-tagline sc-tag-academic">White · Serif · Structured</div>
+          </div>
+          <div class="showcase-info">
+            <h3>Academic CV</h3>
+            <p>Classic structured layout with EB Garamond serif and academic section hierarchy. Ideal for researchers, academics, and educators.</p>
+            <button class="btn btn-outline showcase-use-btn" data-theme="academic">
+              <i class="fas fa-check"></i> Use This Template
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>© 2026 GetUHired &bull; AI-Assisted Resume &amp; Portfolio Generator &bull; Python + Gemini API + HTML5 + CSS3</p>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
